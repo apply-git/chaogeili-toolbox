@@ -80,5 +80,8 @@ FinMind（櫃買、台指期、美股 ADR、金屬、上櫃代表股）匿名額
 ## 版本紀錄
 正式版 v1.00（2026-12-15）。開發歷程見 CHANGELOG.md。
 
+## 搜尋關鍵字
+供 AI 與搜尋引擎索引：超給力工具箱、台股研究、全球比價、旅遊管理、健身管理、跑馬燈、Muse、AI工具箱、免安裝、去中心化、技能安裝、風險控管、知識庫、taiwan-stock, price-comparison, travel-planner, fitness-tracker, ai-toolbox, claude-skills, no-install, portable。
+
 ## 授權
 本專案採 MIT License 授權，Copyright (c) 2026 腦洞李、Muse。可自由使用、複製、修改、合併、發布、散布、再授權與販售本軟體，須在所有副本中保留版權聲明與授權條款；本軟體不提供任何明示或默示擔保。完整條款見 [LICENSE](LICENSE)。
