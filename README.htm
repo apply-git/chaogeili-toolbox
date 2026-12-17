@@ -3,11 +3,19 @@
 <meta name="keywords" content="超給力工具箱、台股研究、全球比價、旅遊管理、健身管理、跑馬燈、Muse、AI工具箱、免安裝、去中心化、技能安裝、風險控管、知識庫,taiwan-stock, price-comparison, travel-planner, fitness-tracker, ai-toolbox, claude-skills, no-install, portable">
 <meta name="description" content="超給力工具箱：台股研究、全球比價、旅遊管理、健身管理、跑馬燈，通用版免安裝直接開，Muse 版一鍵直接裝。">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>超給力工具箱 + MUSE超給力工具箱 v1.00 說明</title>
+<title>超給力工具箱 + MUSE超給力工具箱 v1.01 說明</title>
 <style>body{font-family:"Microsoft JhengHei","PingFang TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.7;color:#222}h1{font-size:24px}h2{font-size:19px;margin-top:28px}li{margin:4px 0}figure{margin:18px 0}figcaption{font-size:14px;color:#345;margin-top:6px}</style></head><body>
-<h1>超給力工具箱 + MUSE超給力工具箱 v1.00（通用直接開／Muse 直接裝）</h1>
+<h1>超給力工具箱 + MUSE超給力工具箱 v1.01（通用直接開／Muse 直接裝）</h1>
 <p>超給力工具箱｜台股研究、全球比價、旅遊、健身與跑馬燈一包搞定：通用版免安裝直接開(AI部分可套用3家金鑰)，Muse 版一鍵直接裝。製作人：腦洞李、Muse</p>
 <p><strong>製作人：腦洞李、Muse</strong><br>公開專案：chaogeili-toolbox（public）<br>授權：MIT License（見 LICENSE），可自由使用、修改與散布，須保留版權與授權聲明。</p>
+<h2>v1.01 更新（2026-12-17）</h2>
+<p>台股即時報價兩輪修復（逐項紀錄見 CHANGELOG.md）：</p>
+<ul>
+<li>即時報價：MIS 加防快取參數；盤中每 15 秒刷新；全域只允許一支即時抓取、指數優先循序小批（平行請求會把證交所打到限流，是舊資料與卡「載入中」的根因）；附加行情有逾時上限；櫃買中心退避重試、失敗沿用上次資料；AI 策略出文前先更新行情、引用最新交易日；總覽卡同步今日即時加權。</li>
+<li>漲跌停掃描：小批分段、補齊上櫃清單、約每 2 分鐘更新、防重入、顯示進度；單路循序＋失敗補掃，覆蓋未達 95% 不發布並標「未完整＋完成比例」，不再少算家數；跑馬燈每 20 秒重讀。</li>
+<li>介面與標示：自動更新不跳回總覽（分頁、捲動、區塊展開、個股詳情保存）；畫面標明資料時間、延遲秒數、最後成功抓取時間，臺灣50 明示收盤非即時，籌碼／重大訊息標官方批次日期。盤中驗收延遲約 65 秒、漲跌停掃描 1945/1996 檔。</li>
+<li>通用版同步移植循序抓取、逾時重試、95% 覆蓋標示與資料時間標示；通用版仍為收盤資料、非盤中即時（跨域與 FinMind 額度限制明示），盤中準即時在 Muse 層。</li>
+</ul>
 <h2>圖解（離線可看）</h2>
 <figure><img src="images/generic-ui.svg" alt="generic-ui.svg" style="width:100%;height:auto"><figcaption>圖一：通用版「超給力工具箱」介面示意——頂部跑馬燈、左側導覽、分類卡片、右下底色按鈕；解壓後開 generic/index.html 直接使用。</figcaption></figure>
 <figure><img src="images/claude-ui.svg" alt="claude-ui.svg" style="width:100%;height:auto"><figcaption>圖二：Muse 版「MUSE超給力工具箱」介面示意——比通用版多技能安裝、風險控管、Muse 知識庫與排程核准流程。</figcaption></figure>
@@ -43,7 +51,7 @@
 <li>夜盤、富台指需伺服器端，卡片明示並附查詢連結。</li>
 </ul>
 <h2>兩種用法（分開）</h2>
-<p>1. 通用版直接開（非 Muse）：解壓開 generic/index.html，超給力工具箱 v1.00，免安裝。</p>
+<p>1. 通用版直接開（非 Muse）：解壓開 generic/index.html，超給力工具箱 v1.01，免安裝。</p>
 <p>2. Muse 版直接裝：把整個 zip 交給你自己的 Muse，貼上 claude-layer/一鍵安裝指令.md 裡的安裝指令，</p>
 <p>   Muse 照 claude-layer/完整規格.md 建立 MUSE超給力工具箱空間（全分類含技能安裝/風險控管/知識庫）、</p>
 <p>   設定全部排程，照 claude-layer/驗收清單.md 實測後交付。個人資料空白、各自保存。</p>
