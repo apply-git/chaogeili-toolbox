@@ -3,11 +3,20 @@
 <meta name="keywords" content="超給力工具箱、台股研究、全球比價、旅遊管理、健身管理、跑馬燈、Muse、AI工具箱、免安裝、去中心化、技能安裝、風險控管、知識庫,taiwan-stock, price-comparison, travel-planner, fitness-tracker, ai-toolbox, claude-skills, no-install, portable">
 <meta name="description" content="超給力工具箱：台股研究、全球比價、旅遊管理、健身管理、跑馬燈，通用版免安裝直接開，Muse 版一鍵直接裝。">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>超給力工具箱 + MUSE超給力工具箱 v1.01 說明</title>
+<title>超給力工具箱 + MUSE超給力工具箱 v1.02 說明</title>
 <style>body{font-family:"Microsoft JhengHei","PingFang TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.7;color:#222}h1{font-size:24px}h2{font-size:19px;margin-top:28px}li{margin:4px 0}figure{margin:18px 0}figcaption{font-size:14px;color:#345;margin-top:6px}</style></head><body>
-<h1>超給力工具箱 + MUSE超給力工具箱 v1.01（通用直接開／Muse 直接裝）</h1>
+<h1>超給力工具箱 + MUSE超給力工具箱 v1.02（通用直接開／Muse 直接裝）</h1>
 <p>超給力工具箱｜台股研究、全球比價、旅遊、健身與跑馬燈一包搞定：通用版免安裝直接開(AI部分可套用3家金鑰)，Muse 版一鍵直接裝。製作人：腦洞李、Muse</p>
 <p><strong>製作人：腦洞李、Muse</strong><br>公開專案：chaogeili-toolbox（public）<br>授權：MIT License（見 LICENSE），可自由使用、修改與散布，須保留版權與授權聲明。</p>
+<h2>v1.02 更新（2026-12-22）</h2>
+<p>飯店固定平台與官網優惠、台股最快更新（逐項紀錄見 CHANGELOG.md）：</p>
+<ul>
+<li>飯店改固定九平台逐一搜尋：Booking.com、Agoda、Hotels.com、Expedia、Trip.com、KKday、Klook、易遊網、雄獅旅遊，每平台 site: 網域限定、只收該平台頁面，沒結果明示「本次未取得」；舊作法（搜尋字帶平台名、結果混新聞部落格）廢棄。</li>
+<li>飯店官網優惠只收官網本身（不是新聞）：逐間確認官方網域查優惠活動／住宿專案，新聞只當找官網的線索；查不到明示查了哪些飯店與原因。實測高雄苓雅區抓到漢來、福容、JOHO 官網專案。</li>
+<li>可訂購房間：依日期與人數列平台與官網明示的房型、價格、含早餐與取消條件附訂購連結；查不到明示未取得，不自動訂房。</li>
+<li>台股最快更新：證交所 OpenAPI 是隔夜批次（隔日清晨才更新），舊排程抓到的永遠是昨天；改抓證交所 rwd 當日表與公開資訊觀測站即時重大訊息，新增每 10 分鐘檢查（13:35 收盤、15:40 三大法人、21:05 融資、重大訊息一公布就抓，失敗自動重試並明示）；延遲秒數只在盤中顯示，收盤後標「今日收盤」。</li>
+<li>通用版同步飯店固定平台搜尋連結、官網優惠與可訂房間規則、台股資料日期標示；通用版仍為收盤資料、飯店為搜尋連結卡，限制明示，最快更新與逐平台即時查詢在 Muse 層。</li>
+</ul>
 <h2>v1.01 更新（2026-12-17）</h2>
 <p>台股即時報價兩輪修復（逐項紀錄見 CHANGELOG.md）：</p>
 <ul>
@@ -51,7 +60,7 @@
 <li>夜盤、富台指需伺服器端，卡片明示並附查詢連結。</li>
 </ul>
 <h2>兩種用法（分開）</h2>
-<p>1. 通用版直接開（非 Muse）：解壓開 generic/index.html，超給力工具箱 v1.01，免安裝。</p>
+<p>1. 通用版直接開（非 Muse）：解壓開 generic/index.html，超給力工具箱 v1.02，免安裝。</p>
 <p>2. Muse 版直接裝：把整個 zip 交給你自己的 Muse，貼上 claude-layer/一鍵安裝指令.md 裡的安裝指令，</p>
 <p>   Muse 照 claude-layer/完整規格.md 建立 MUSE超給力工具箱空間（全分類含技能安裝/風險控管/知識庫）、</p>
 <p>   設定全部排程，照 claude-layer/驗收清單.md 實測後交付。個人資料空白、各自保存。</p>
