@@ -3,11 +3,20 @@
 <meta name="keywords" content="超給力工具箱、台股研究、全球比價、旅遊管理、健身管理、跑馬燈、Muse、AI工具箱、免安裝、去中心化、技能安裝、風險控管、知識庫,taiwan-stock, price-comparison, travel-planner, fitness-tracker, ai-toolbox, claude-skills, no-install, portable">
 <meta name="description" content="超給力工具箱：台股研究、全球比價、旅遊管理、健身管理、跑馬燈，通用版免安裝直接開，Muse 版一鍵直接裝。">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>超給力工具箱 + MUSE超給力工具箱 v1.02 說明</title>
+<title>超給力工具箱 + MUSE超給力工具箱 v1.03 說明</title>
 <style>body{font-family:"Microsoft JhengHei","PingFang TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.7;color:#222}h1{font-size:24px}h2{font-size:19px;margin-top:28px}li{margin:4px 0}figure{margin:18px 0}figcaption{font-size:14px;color:#345;margin-top:6px}</style></head><body>
-<h1>超給力工具箱 + MUSE超給力工具箱 v1.02（通用直接開／Muse 直接裝）</h1>
+<h1>超給力工具箱 + MUSE超給力工具箱 v1.03（通用直接開／Muse 直接裝）</h1>
 <p>超給力工具箱｜台股研究、全球比價、旅遊、健身與跑馬燈一包搞定：通用版免安裝直接開(AI部分可套用3家金鑰)，Muse 版一鍵直接裝。製作人：腦洞李、Muse</p>
 <p><strong>製作人：腦洞李、Muse</strong><br>公開專案：chaogeili-toolbox（public）<br>授權：MIT License（見 LICENSE），可自由使用、修改與散布，須保留版權與授權聲明。</p>
+<h2>v1.03 更新（2026-12-24）</h2>
+<p>台股即時報價備援（逐項紀錄見 CHANGELOG.md）：</p>
+<ul>
+<li>證交所 MIS 自 2026-12-22 晚上起對伺服器連線持續重置（實測 mis.twse.com.tw 多種方式皆空回應，www 與 OpenAPI 正常，屬來源端擋下），盤中指數曾停在前日收盤。</li>
+<li>修法：MIS 連線熔斷退避（1→2→5→10 分鐘）不連打；自動切換鉅亨公開行情備援（指數、個股、漲跌停全市場掃描）並明示備援來源，備援期間五檔委買委賣未提供亦明示；退避到期探測成功再切回 MIS。</li>
+<li>錯誤訊息改白話中文，不顯示英文原文；延遲秒數只在盤中今日資料顯示，舊資料明示最後成功時間。</li>
+<li>實測 2026-12-24 09:30：加權 37,660.20 延遲約 10 秒、櫃買 286.96，漲跌停備援掃描 1948/1953 檔。</li>
+<li>通用版同步備援來源與延遲標示規則、版號 v1.03；通用版仍為收盤資料、限制明示，即時備援切換在 Muse 層。</li>
+</ul>
 <h2>v1.02 更新（2026-12-22）</h2>
 <p>飯店固定平台與官網優惠、台股最快更新（逐項紀錄見 CHANGELOG.md）：</p>
 <ul>
@@ -60,7 +69,7 @@
 <li>夜盤、富台指需伺服器端，卡片明示並附查詢連結。</li>
 </ul>
 <h2>兩種用法（分開）</h2>
-<p>1. 通用版直接開（非 Muse）：解壓開 generic/index.html，超給力工具箱 v1.02，免安裝。</p>
+<p>1. 通用版直接開（非 Muse）：解壓開 generic/index.html，超給力工具箱 v1.03，免安裝。</p>
 <p>2. Muse 版直接裝：把整個 zip 交給你自己的 Muse，貼上 claude-layer/一鍵安裝指令.md 裡的安裝指令，</p>
 <p>   Muse 照 claude-layer/完整規格.md 建立 MUSE超給力工具箱空間（全分類含技能安裝/風險控管/知識庫）、</p>
 <p>   設定全部排程，照 claude-layer/驗收清單.md 實測後交付。個人資料空白、各自保存。</p>

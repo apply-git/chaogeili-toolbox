@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>超給力工具箱 v1.02</title>
+<title>超給力工具箱 v1.03</title>
 <style>
 :root{--bg:#dbeaf6;--card:#f4f9fd;--card2:#eaf3fa;--tx:#14202e;--mut:#52657a;--bd:#c3d7e8;--acc:#1d9e62;--up:#d92d20;--dn:#12805c}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
@@ -34,7 +34,7 @@ body.drag .handle{display:inline-block}body.drag .card,body.drag .sec{outline:2p
 #side button{flex:0 0 auto;padding:14px 16px;font-size:16px}main{padding:10px 10px 90px}.grid{grid-template-columns:repeat(2,1fr)}
 body{font-size:16px}button{padding:12px 14px}}
 </style></head><body>
-<div id="top"><div class="row" style="margin:0 0 8px"><b style="font-size:18px">超給力工具箱</b><span class="mut">v1.02</span>
+<div id="top"><div class="row" style="margin:0 0 8px"><b style="font-size:18px">超給力工具箱</b><span class="mut">v1.03</span>
 <span class="mut">安全自主：可自主搜尋與更新資料；購買、訂房訂票、股票交易不自動執行，須你核准。</span>
 <button id="dragBtn">⠿ 拖放</button><button onclick="openAISettings()">⚙ AI 設定</button>
 <button id="refetch">重新抓取行情</button><span class="mut" id="srcNote"></span><span class="mut" id="autoNote"></span></div>
@@ -633,7 +633,7 @@ function vStocks(){const top=[["t00","加權指數"],["o00","櫃買指數"],["tx
  const breadth=sc.length?up/sc.length:0,t00=MKT.top.t00;
  const verdict=!t00?"資料不足":t00.pc>0.5&&breadth>.5?"偏多：指數上漲且權值股多數上漲":
   t00.pc<-0.5&&breadth<.5?"偏空：指數下跌且權值股多數下跌":"中性：等待量縮回測或突破確認";
- return `<h1>台股研究</h1><p class="mut">資料：${esc(MKT.at)}；最後成功抓取 ${MKT.lastOk?MKT.lastOk.toLocaleString("zh-TW",{hour12:false}):"—"}。通用版受瀏覽器跨域限制，為最新交易日收盤資料、非盤中即時（臺灣50同為收盤、非即時）；資料日期如上標示，收盤後不顯示延遲秒數、標收盤日期。證交所批次來源可能隔夜更新，當日收盤最快更新（證交所 rwd 當日表、公開資訊觀測站即時重大訊息、每 10 分鐘檢查）在 Muse 層；盤中準即時、漲跌停全市場掃描、AI 策略出文也在 Muse 層。只做研究、不下單、不保證獲利。</p>
+ return `<h1>台股研究</h1><p class="mut">資料：${esc(MKT.at)}；最後成功抓取 ${MKT.lastOk?MKT.lastOk.toLocaleString("zh-TW",{hour12:false}):"—"}。通用版受瀏覽器跨域限制，為最新交易日收盤資料、非盤中即時（臺灣50同為收盤、非即時）；資料日期如上標示，收盤後不顯示延遲秒數、標收盤日期；延遲秒數只在盤中今日資料顯示，舊資料明示最後成功時間，錯誤訊息白話中文不顯示英文原文。Muse 層證交所 MIS 連線被重置時會熔斷退避（1→2→5→10 分鐘）並自動切換鉅亨公開行情備援、明示備援來源（備援期間五檔委買委賣未提供）；通用版受跨域限制不做即時備援切換。證交所批次來源可能隔夜更新，當日收盤最快更新（證交所 rwd 當日表、公開資訊觀測站即時重大訊息、每 10 分鐘檢查）在 Muse 層；盤中準即時、漲跌停全市場掃描、AI 策略出文也在 Muse 層。只做研究、不下單、不保證獲利。</p>
  <div class="grid" data-sort="top">${top.map(([k,n])=>card(k||n,n,k?priceLine(MKT.top[k]):
   '<span class="mut">需伺服器端，通用版未取得<br><a href="https://www.taifex.com.tw/" target="_blank">期交所查詢</a></span>')).join("")}</div>
  <div data-sort="stocksecs">
